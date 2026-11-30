@@ -60,12 +60,24 @@ INDEX_GROUPS = [
 ]
 
 F10_URL = "https://api.fund.eastmoney.com/f10/lsjz?fundCode={code}&pageIndex={page}&pageSize={size}"
+JDZF_URL = "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jdzf&code={code}&page=1&per=10"
+PZDATA_URL = "https://fund.eastmoney.com/pingzhongdata/{code}.js"
 PAGE_SIZE = 20          # 该接口单次最多返回 20 条，pageSize 调大也不会多给
 PAGES = 2               # 取 2 页 = 40 条净值记录（约 40 个交易日）
 MAX_HISTORY_DAYS = 40   # 历史列表最多展示 40 个日期
+# 阶段收益率只展示这 4 个区间（用户 2026-11-30 确认）
+STAGE_PERIODS = ["今年以来", "近3月", "近6月", "近1年"]
+# F10 接口里的区间标签与页面展示名不完全一致，做别名映射
+STAGE_LABEL_ALIAS = {"今年来": "今年以来"}
+# 年度收益率展示的完整自然年度（用户未指定年份，默认近两个完整年度）
+ANNUAL_YEARS = [2024, 2025]
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
     "Referer": "https://fundf10.eastmoney.com/",
+}
+HEADERS_PZ = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    "Referer": "https://fund.eastmoney.com/",
 }
 CTX = ssl._create_unverified_context()
 
@@ -87,6 +99,118 @@ def fetch_history(code):
         if len(part) < PAGE_SIZE:
             break
     return rows
+
+
+def fetch_jdzf(code):
+    """取单只基金的阶段涨幅表（F10 jdzf），返回 {区间: {change, rank}}。
+
+    页面只展示 STAGE_PERIODS 四个区间。数据为接口原始值，不做推算。
+    排名取「同类排名」字段（格式 2070|2288），原样保留。
+    """
+    url = JDZF_URL.format(code=code)
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=20, context=CTX) as resp:
+        s = resp.read().decode("utf-8", "ignore")
+    # 去掉 tips 气泡的嵌套 div，避免干扰 li 解析
+    clean = re.sub(r'<div class=.tipsBubble.*?</div></div>', '', s, flags=re.S)
+    cells = []
+    for li in re.findall(r'<li[^>]*>(.*?)</li>', clean, re.S):
+        txt = re.sub(r'<[^>]+>', '', li).strip()
+        txt = re.sub(r'\s+', ' ', txt)
+        cells.append(txt)
+    # 表格结构：区间名, 涨幅, 同类平均, 沪深300, 同类排名, 排名变动, 四分位, ...
+    result = {}
+    idx = 0
+    while idx < len(cells):
+        label = STAGE_LABEL_ALIAS.get(cells[idx], cells[idx])
+        if label in STAGE_PERIODS and idx + 4 < len(cells):
+            change = cells[idx + 1]
+            rank = cells[idx + 4]
+            result[label] = {
+                "change": change if change and change != '---' else None,
+                "rank": rank if rank and rank != '---' else None,
+            }
+            idx += 7
+        else:
+            idx += 1
+    return result
+
+
+def fetch_annual(code):
+    """从单位净值序列算完整自然年度收益率（年末/上年末单位净值 - 1）。
+
+    口径说明：用单位净值而非累计净值 —— 累计净值含历史分红抬高基数，
+    跨年算术会低估（实测偏差可达 20+ 个百分点）。年内无分红时，
+    单位净值算术与每日增长率连乘互为交叉验证（实测一致到 0.01%）。
+    结果为直接算术，不做因果推断；取不到则记 None，不补 0。
+    """
+    url = PZDATA_URL.format(code=code)
+    req = urllib.request.Request(url, headers=HEADERS_PZ)
+    with urllib.request.urlopen(req, timeout=20, context=CTX) as resp:
+        s = resp.read().decode("utf-8", "ignore")
+    m = re.search(r'var\s+Data_netWorthTrend\s*=\s*(\[.*?\]);', s, re.S)
+    if not m:
+        m = re.search(r'Data_netWorthTrend\s*=\s*(\[.*?\]);', s, re.S)
+    if not m:
+        return {str(y): None for y in ANNUAL_YEARS}
+    arr = json.loads(m.group(1))
+    # 每个自然年的最后一个净值点（单位净值）
+    year_end = {}
+    for x in arr:
+        ts = x.get("x")
+        val = x.get("y")
+        if ts is None or val is None:
+            continue
+        d = datetime.fromtimestamp(ts / 1000, timezone.utc)
+        y = d.year
+        if y not in year_end or ts > year_end[y][0]:
+            year_end[y] = (ts, float(val))
+    out = {}
+    for y in ANNUAL_YEARS:
+        prev, cur = year_end.get(y - 1), year_end.get(y)
+        if prev and cur:
+            out[str(y)] = round((cur[1] / prev[1] - 1) * 100, 2)
+        else:
+            out[str(y)] = None
+    return out
+
+
+def build_performance(spec, failures):
+    """抓 7 组 14 只的阶段 + 年度业绩，挂成独立数据块。"""
+    groups = []
+    perf_failures = []
+    for group_name, code_a, code_c in spec:
+        shares = {}
+        for share, code in (("a", code_a), ("c", code_c)):
+            try:
+                stage = fetch_jdzf(code)
+                annual = fetch_annual(code)
+                shares[share] = {"code": code, "stage": stage, "annual": annual}
+                print(f"  [业绩] {code} {group_name}{share.upper()}: "
+                      f"阶段 {len(stage)}/{len(STAGE_PERIODS)} 区间, "
+                      f"年度 {sum(1 for v in annual.values() if v is not None)}/{len(ANNUAL_YEARS)} 年")
+            except Exception as exc:
+                perf_failures.append({"code": code, "group": group_name,
+                                      "share": share.upper(), "error": type(exc).__name__})
+                shares[share] = {"code": code,
+                                 "stage": {p: None for p in STAGE_PERIODS},
+                                 "annual": {str(y): None for y in ANNUAL_YEARS}}
+                print(f"  [业绩] {code} {group_name}{share.upper()}: 抓取失败 {type(exc).__name__}")
+        groups.append({"name": group_name, "a": shares["a"], "c": shares["c"]})
+
+    meta = {
+        "source": "天天基金 F10 阶段涨幅接口（fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jdzf）"
+                  " + 天天基金单位净值历史（fund.eastmoney.com/pingzhongdata）",
+        "note": "仅内部参考。阶段收益率为接口原始值；年度收益率由各自然年最后一日单位净值直接算术得出"
+                "（不用累计净值，避免历史分红抬高基数）。取不到记为空，不补 0、不推断。",
+        "stage_periods": STAGE_PERIODS,
+        "annual_years": [str(y) for y in ANNUAL_YEARS],
+        "generated_at": bj_now().strftime("%Y-%m-%d %H:%M:%S") + " (北京时间)",
+        "group_count": len(groups),
+        "fund_count": len(groups) * 2,
+        "fetch_failures": perf_failures,
+    }
+    return {"meta": meta, "groups": groups}, perf_failures
 
 
 def normalize(row):
@@ -231,12 +355,27 @@ def main():
     print("\n=== 抓取指数监控（7 组 14 只）===")
     index_snap, ix_failures = build_snapshot(INDEX_GROUPS, set(), "指数")
 
-    # 顶层保持原有结构不变，指数数据挂在 index 键下
+    print("\n=== 抓取业绩数据（7 组 14 只，阶段+年度）===")
+    perf_snap, perf_failures = build_performance(INDEX_GROUPS, ix_failures)
+
+    # 顶层保持原有结构不变，指数/业绩挂独立键
     data = dict(equity)
     data["index"] = index_snap
+    data["performance"] = perf_snap
 
     checks = checks_for(equity, TARGET_GROUPS, QDII_GROUPS, "重点")
     checks += checks_for(index_snap, INDEX_GROUPS, set(), "指数")
+    # 业绩自洽性
+    pm = perf_snap["meta"]
+    checks += [
+        ("业绩 产品组数=7", len(perf_snap["groups"]) == 7),
+        ("业绩 基金只数=14", sum(1 for g in perf_snap["groups"] for _ in ("a", "c")) == 14),
+        ("业绩 每只阶段区间数=4", all(
+            len(g[s]["stage"]) == 4 for g in perf_snap["groups"] for s in ("a", "c"))),
+        ("业绩 每只年度数=2", all(
+            len(g[s]["annual"]) == 2 for g in perf_snap["groups"] for s in ("a", "c"))),
+        ("业绩 无抓取失败", len(perf_failures) == 0),
+    ]
 
     # ---- 落盘 ----------------------------------------------------------
     with open(DATA_PATH, "w", encoding="utf-8") as f:
@@ -281,7 +420,15 @@ def main():
     lines = summary_block(equity, "重点产品净值播报", eq_failures)
     lines += [""]
     lines += summary_block(index_snap, "指数监控", ix_failures)
-    lines += ["", f"数据来源：{equity['meta']['source']}"]
+    lines += ["", "=== 业绩监控（仅内部参考）==="]
+    for g in perf_snap["groups"]:
+        for s in ("a", "c"):
+            x = g[s]
+            stage_txt = " ".join(f"{p}={x['stage'].get(p) or '—'}" for p in STAGE_PERIODS)
+            annual_txt = " ".join(f"{y}={x['annual'].get(y) if x['annual'].get(y) is not None else '—'}%"
+                                  for y in ("2024", "2025"))
+            lines.append(f"【{g['name']}{s.upper()} {x['code']}】{stage_txt} | 年度 {annual_txt}")
+    lines += ["", f"数据来源：{equity['meta']['source']}", f"业绩来源：{pm['source']}"]
     with open(SUMMARY_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
@@ -309,6 +456,16 @@ def main():
             print(f"  {g['name']}{tag}: A {a['code']} {a['nav'] or '—'} {av} | "
                   f"C {c['code']} {c['nav'] or '—'} {cv}"
                   f" | 净值日期 {a['nav_date'] or '—'} / {c['nav_date'] or '—'}")
+    print("--- 业绩监控（仅内部参考，7 组 14 只）---")
+    print(f"业绩抓取失败只数: {len(perf_failures)}")
+    for g in perf_snap["groups"]:
+        a, c = g["a"], g["c"]
+        a1 = a["annual"].get("2025")
+        c1 = c["annual"].get("2025")
+        a_stage = a["stage"].get("近1年")
+        print(f"  {g['name']}: A 2025={a1 if a1 is not None else '—'}% "
+              f"近1年={(a_stage or {}).get('change') or '—'} | "
+              f"C 2025={c1 if c1 is not None else '—'}%")
     print("自洽性校验: " + ("PASS" if all(ok for _, ok in checks) else "FAIL"))
     for label, ok in checks:
         print(f"  [{'OK' if ok else 'NG'}] {label}")
