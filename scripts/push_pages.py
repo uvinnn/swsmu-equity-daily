@@ -27,6 +27,9 @@ FILES = [
     "equity.html",
     "index.html",
     "output/equity_daily_summary.txt",
+    # 脚本一并推送：避免云端 Actions 用仓库里的旧脚本覆盖新数据（指数/业绩块丢失）
+    "scripts/equity_daily.py",
+    "scripts/push_pages.py",
 ]
 CTX = ssl._create_unverified_context()
 
