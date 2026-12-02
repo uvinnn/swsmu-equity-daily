@@ -25,6 +25,7 @@ import os
 import re
 import ssl
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
@@ -33,6 +34,26 @@ DATA_PATH = os.path.join(BASE_DIR, "equity-data.json")
 HTML_PATH = os.path.join(BASE_DIR, "equity.html")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
 SUMMARY_PATH = os.path.join(OUTPUT_DIR, "equity_daily_summary.txt")
+
+# ---- 等待模式参数（照搬债基 --with-retry 架构）-------------------------
+# 当日净值常在 20:45~22:00 才陆续披露，20:00 定时跑时往往一只未出。
+# 等待逻辑封装在脚本内部，agent 只需执行一条命令并耐心等返回，
+# 不依赖 agent 会话挂起（会话被消息打断会把后台轮询一起杀死，2026-12-02 踩过）。
+RETRY_INTERVAL = 300       # 每 5 分钟重抓一次
+RETRY_CUTOFF_HOUR = 21     # 最晚等到 21:30（北京时间）
+RETRY_CUTOFF_MINUTE = 30
+MIN_A_SHARE_PUBLISHED = 8  # A股 10 只中至少 8 只披露当日净值才算出齐
+RETRY_MODE = False         # 由 --wait 入口置 True；普通直跑不加等待判断
+
+
+def bjnow():
+    return datetime.now(timezone(timedelta(hours=8)))
+
+
+def retry_cutoff():
+    n = bjnow()
+    return n.replace(hour=RETRY_CUTOFF_HOUR, minute=RETRY_CUTOFF_MINUTE,
+                     second=0, microsecond=0)
 
 # 原有重点产品：6 组 × A/C = 12 只
 TARGET_GROUPS = [
@@ -471,8 +492,73 @@ def main():
         print(f"  [{'OK' if ok else 'NG'}] {label}")
     print("=" * 66)
 
-    return 0 if all(ok for _, ok in checks) else 1
+    ok_all = all(ok for _, ok in checks)
+    if not ok_all:
+        return 1
+
+    # 等待模式：当日净值未出齐且未到截止 → exit 2，由 run_with_retry 决定重抓。
+    # 判断依据必须是 A股已披露只数，不能用 latest_date——只要 1 只基金出了
+    # 当日净值 latest_date 就会变成今天，会造成提前发布残缺快照（2026-12-02 坑）。
+    if RETRY_MODE:
+        published = equity["meta"]["a_share_published_count"]
+        if published < MIN_A_SHARE_PUBLISHED and bjnow() < retry_cutoff():
+            print(f"[等待模式] A股当日已披露 {published}/{equity['meta']['a_share_fund_count']} "
+                  f"（需 ≥{MIN_A_SHARE_PUBLISHED}），未到截止 {RETRY_CUTOFF_HOUR}:"
+                  f"{RETRY_CUTOFF_MINUTE:02d}，本轮不发布")
+            return 2
+        if published < MIN_A_SHARE_PUBLISHED:
+            print(f"[等待模式] 已到截止 {RETRY_CUTOFF_HOUR}:{RETRY_CUTOFF_MINUTE:02d}，"
+                  f"A股仅 {published} 只披露当日净值，如实发布各基金最近一期")
+        else:
+            print(f"[等待模式] A股当日已披露 {published} 只（≥{MIN_A_SHARE_PUBLISHED}），可以发布")
+    return 0
+
+
+def run_with_retry():
+    """
+    内置等待模式：每 5 分钟重抓一次，直到当日净值出齐或 21:30 截止。
+    - exit 0：数据就绪（或到截止如实发布），可进入发布步骤
+    - exit 2：数据未出且已到静默/非交易日，放弃
+    - 其他：脚本异常
+    等待逻辑封装在脚本内部，agent 只需执行一条命令并耐心等返回；
+    不依赖 agent 会话挂起（会话被消息打断会把后台轮询一起杀死，2026-12-02 踩过）。
+    """
+    global RETRY_MODE
+    RETRY_MODE = True
+    attempt = 0
+    while True:
+        attempt += 1
+        now = bjnow()
+        # 周末没有新净值，不必等，抓一次如实出
+        weekend = now.weekday() >= 5
+        print(f"\n[等待模式] === 第 {attempt} 次尝试 {now.strftime('%Y-%m-%d %H:%M:%S')}"
+              f"{'（周末，不等待）' if weekend else ''} ===")
+        code = 0
+        try:
+            code = main()
+        except SystemExit as e:
+            code = e.code if e.code is not None else 1
+        except Exception as e:
+            print(f"[等待模式] 脚本异常: {e}")
+            return 1
+
+        if code == 0:
+            print("[等待模式] 数据就绪，可以发布")
+            return 0
+        if code == 2 and not weekend and now < retry_cutoff():
+            print(f"[等待模式] 数据未出齐，{RETRY_INTERVAL} 秒后重试"
+                  f"（截止 {RETRY_CUTOFF_HOUR}:{RETRY_CUTOFF_MINUTE:02d}）...", flush=True)
+            time.sleep(RETRY_INTERVAL)
+            continue
+        if code == 2:
+            print("[等待模式] 当日净值未出，放弃发布")
+            return 2
+        print(f"[等待模式] 脚本异常退出 (exit code: {code})")
+        return code
 
 
 if __name__ == "__main__":
+    if "--wait" in sys.argv:
+        sys.exit(run_with_retry())
+    RETRY_MODE = False
     sys.exit(main())
