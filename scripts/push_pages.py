@@ -4,7 +4,7 @@
 把最新净值快照推送到独立 Pages 仓库 uvinnn/swsmu-equity-daily。
 
 用途：本地定时任务兜底；云端 Actions 未启用或失败时，仍保证 GitHub Pages 链接每日更新。
-仅写 equity-data.json / equity.html / index.html / 播报留档，不写 workflow 文件。
+写 equity-data.json / equity.html / index.html / 播报留档 / 两个脚本 / workflow 配置。
 
 口径：只在 self-check PASS 后由调用方运行；不在本脚本内改写或推算任何净值数字。
 """
@@ -30,6 +30,8 @@ FILES = [
     # 脚本一并推送：避免云端 Actions 用仓库里的旧脚本覆盖新数据（指数/业绩块丢失）
     "scripts/equity_daily.py",
     "scripts/push_pages.py",
+    # workflow 一并推送：云端等待架构（--wait + 130 分钟窗口）需与本地保持同步
+    ".github/workflows/daily.yml",
 ]
 CTX = ssl._create_unverified_context()
 
