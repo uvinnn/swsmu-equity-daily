@@ -3,7 +3,7 @@
     "title": "权益净值播报",
     "source": "天天基金 F10 历史净值接口 api.fund.eastmoney.com/f10/lsjz",
     "note": "各基金净值日期以自身披露为准；空白表示净值未出，未按 0 处理。",
-    "generated_at": "2026-12-02 20:26:52 (北京时间)",
+    "generated_at": "2026-12-02 20:55:00 (北京时间)",
     "update_note": "工作日 19:45–21:15 云端自动更新",
     "group_count": 6,
     "fund_count": 12,
@@ -2396,17 +2396,17 @@
           "name": "新能源汽车",
           "is_qdii": false,
           "a": {
-            "nav_date": null,
-            "nav": null,
-            "change": null,
-            "available": false,
+            "nav_date": "2026-11-04",
+            "nav": "1.9600",
+            "change": "4.03",
+            "available": true,
             "code": "001156"
           },
           "c": {
-            "nav_date": null,
-            "nav": null,
-            "change": null,
-            "available": false,
+            "nav_date": "2026-11-04",
+            "nav": "1.9270",
+            "change": "3.99",
+            "available": true,
             "code": "022739"
           }
         },
@@ -4655,16 +4655,16 @@
       "title": "权益净值播报",
       "source": "天天基金 F10 历史净值接口 api.fund.eastmoney.com/f10/lsjz",
       "note": "各基金净值日期以自身披露为准；空白表示净值未出，未按 0 处理。",
-      "generated_at": "2026-12-02 20:26:56 (北京时间)",
+      "generated_at": "2026-12-02 20:55:55 (北京时间)",
       "update_note": "工作日 19:45–21:15 云端自动更新",
       "group_count": 7,
       "fund_count": 14,
       "latest_date": "2026-12-02",
       "is_today_published": true,
-      "today_published_count": 11,
+      "today_published_count": 14,
       "qdii_groups": [],
       "a_share_fund_count": 14,
-      "a_share_published_count": 11,
+      "a_share_published_count": 14,
       "history_days": 40,
       "fetch_failures": []
     },
@@ -4727,16 +4727,16 @@
         "name": "A500红利低波",
         "is_qdii": false,
         "a": {
-          "nav_date": "2026-12-01",
-          "nav": "1.0662",
-          "change": "0.55",
+          "nav_date": "2026-12-02",
+          "nav": "1.0610",
+          "change": "-0.49",
           "available": true,
           "code": "025457"
         },
         "c": {
-          "nav_date": "2026-12-01",
-          "nav": "1.0628",
-          "change": "0.55",
+          "nav_date": "2026-12-02",
+          "nav": "1.0576",
+          "change": "-0.49",
           "available": true,
           "code": "025458"
         }
@@ -4745,9 +4745,9 @@
         "name": "中证军工",
         "is_qdii": false,
         "a": {
-          "nav_date": "2026-12-01",
-          "nav": "0.9744",
-          "change": "-1.53",
+          "nav_date": "2026-12-02",
+          "nav": "0.9885",
+          "change": "1.45",
           "available": true,
           "code": "163115"
         },
@@ -4858,17 +4858,17 @@
             "name": "A500红利低波",
             "is_qdii": false,
             "a": {
-              "nav_date": null,
-              "nav": null,
-              "change": null,
-              "available": false,
+              "nav_date": "2026-12-02",
+              "nav": "1.0610",
+              "change": "-0.49",
+              "available": true,
               "code": "025457"
             },
             "c": {
-              "nav_date": null,
-              "nav": null,
-              "change": null,
-              "available": false,
+              "nav_date": "2026-12-02",
+              "nav": "1.0576",
+              "change": "-0.49",
+              "available": true,
               "code": "025458"
             }
           },
@@ -4876,10 +4876,10 @@
             "name": "中证军工",
             "is_qdii": false,
             "a": {
-              "nav_date": null,
-              "nav": null,
-              "change": null,
-              "available": false,
+              "nav_date": "2026-12-02",
+              "nav": "0.9885",
+              "change": "1.45",
+              "available": true,
               "code": "163115"
             },
             "c": {
@@ -7460,10 +7460,10 @@
             "name": "中证红利",
             "is_qdii": false,
             "a": {
-              "nav_date": null,
-              "nav": null,
-              "change": null,
-              "available": false,
+              "nav_date": "2026-11-04",
+              "nav": "1.0681",
+              "change": "-0.06",
+              "available": true,
               "code": "024252"
             },
             "c": {
@@ -10053,7 +10053,7 @@
         "2024",
         "2025"
       ],
-      "generated_at": "2026-12-02 20:27:00 (北京时间)",
+      "generated_at": "2026-12-02 20:56:50 (北京时间)",
       "group_count": 7,
       "fund_count": 14,
       "fetch_failures": []
@@ -10066,19 +10066,19 @@
           "stage": {
             "今年以来": {
               "change": "0.66%",
-              "rank": "630|3985"
+              "rank": "684|4397"
             },
             "近3月": {
               "change": "1.16%",
-              "rank": "217|4564"
+              "rank": "242|5059"
             },
             "近6月": {
               "change": "4.98%",
-              "rank": "215|4322"
+              "rank": "234|4778"
             },
             "近1年": {
               "change": "2.15%",
-              "rank": "585|3904"
+              "rank": "637|4298"
             }
           },
           "annual": {
@@ -10091,19 +10091,19 @@
           "stage": {
             "今年以来": {
               "change": "0.38%",
-              "rank": "649|3985"
+              "rank": "743|4638"
             },
             "近3月": {
               "change": "1.09%",
-              "rank": "219|4564"
+              "rank": "266|5336"
             },
             "近6月": {
               "change": "4.83%",
-              "rank": "223|4322"
+              "rank": "279|5041"
             },
             "近1年": {
               "change": "1.84%",
-              "rank": "619|3904"
+              "rank": "718|4535"
             }
           },
           "annual": {
@@ -10118,20 +10118,20 @@
           "code": "022688",
           "stage": {
             "今年以来": {
-              "change": "-0.25%",
-              "rank": "737|4744"
+              "change": "0.07%",
+              "rank": "731|4538"
             },
             "近3月": {
-              "change": "-12.09%",
-              "rank": "2253|5446"
+              "change": "-10.48%",
+              "rank": "2114|5222"
             },
             "近6月": {
-              "change": "-10.96%",
-              "rank": "1468|5139"
+              "change": "-11.63%",
+              "rank": "1375|4934"
             },
             "近1年": {
-              "change": "3.39%",
-              "rank": "504|4627"
+              "change": "4.16%",
+              "rank": "481|4435"
             }
           },
           "annual": {
@@ -10197,19 +10197,19 @@
           "stage": {
             "今年以来": {
               "change": "-0.14%",
-              "rank": "693|4744"
+              "rank": "732|4397"
             },
             "近3月": {
               "change": "-2.85%",
-              "rank": "774|5446"
+              "rank": "679|5059"
             },
             "近6月": {
               "change": "-4.52%",
-              "rank": "859|5139"
+              "rank": "782|4778"
             },
             "近1年": {
               "change": "-1.77%",
-              "rank": "1071|4627"
+              "rank": "1205|4298"
             }
           },
           "annual": {
@@ -10224,20 +10224,20 @@
           "code": "025457",
           "stage": {
             "今年以来": {
-              "change": "6.98%",
-              "rank": "249|4744"
+              "change": "6.46%",
+              "rank": "268|4638"
             },
             "近3月": {
-              "change": "5.11%",
-              "rank": "73|5446"
+              "change": "4.66%",
+              "rank": "116|5336"
             },
             "近6月": {
-              "change": "7.88%",
-              "rank": "152|5139"
+              "change": "7.32%",
+              "rank": "183|5041"
             },
             "近1年": {
-              "change": "6.82%",
-              "rank": "256|4627"
+              "change": "6.30%",
+              "rank": "413|4535"
             }
           },
           "annual": {
@@ -10249,19 +10249,19 @@
           "code": "025458",
           "stage": {
             "今年以来": {
-              "change": "6.70%",
+              "change": "6.17%",
               "rank": "258|4744"
             },
             "近3月": {
-              "change": "5.03%",
+              "change": "4.58%",
               "rank": "74|5446"
             },
             "近6月": {
-              "change": "7.72%",
+              "change": "7.16%",
               "rank": "158|5139"
             },
             "近1年": {
-              "change": "6.50%",
+              "change": "5.98%",
               "rank": "287|4627"
             }
           },
@@ -10302,19 +10302,19 @@
           "code": "016209",
           "stage": {
             "今年以来": {
-              "change": "-26.38%",
+              "change": "-25.32%",
               "rank": "4180|4744"
             },
             "近3月": {
-              "change": "-14.00%",
+              "change": "-12.81%",
               "rank": "2784|5446"
             },
             "近6月": {
-              "change": "-21.17%",
+              "change": "-19.85%",
               "rank": "3504|5139"
             },
             "近1年": {
-              "change": "-15.26%",
+              "change": "-13.81%",
               "rank": "3367|4627"
             }
           },
@@ -10356,19 +10356,19 @@
           "stage": {
             "今年以来": {
               "change": "-18.54%",
-              "rank": "3110|3985"
+              "rank": "3640|4638"
             },
             "近3月": {
               "change": "-9.62%",
-              "rank": "1602|4564"
+              "rank": "1872|5336"
             },
             "近6月": {
               "change": "-5.36%",
-              "rank": "782|4322"
+              "rank": "907|5041"
             },
             "近1年": {
               "change": "-15.98%",
-              "rank": "2945|3904"
+              "rank": "3463|4535"
             }
           },
           "annual": {
@@ -10409,19 +10409,19 @@
           "stage": {
             "今年以来": {
               "change": "-1.96%",
-              "rank": "897|4744"
+              "rank": "932|4538"
             },
             "近3月": {
               "change": "-2.96%",
-              "rank": "730|5446"
+              "rank": "706|5222"
             },
             "近6月": {
               "change": "6.50%",
-              "rank": "227|5139"
+              "rank": "191|4934"
             },
             "近1年": {
               "change": "-4.09%",
-              "rank": "1654|4627"
+              "rank": "1578|4435"
             }
           },
           "annual": {
