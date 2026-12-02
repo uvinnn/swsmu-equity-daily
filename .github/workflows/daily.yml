@@ -1,18 +1,26 @@
 name: 权益净值每日更新
 
-# 北京时间 = UTC+8；仅工作日跑，覆盖 19:40–21:15 的净值披露窗口
-# 19:45 / 20:15 / 20:45 / 21:15 对应 UTC 11:45 / 12:15 / 12:45 / 13:15
+# 北京时间 = UTC+8。
+# GitHub 的 cron 在高峰期常被延迟甚至直接跳过，单点靠不住，所以铺三个时段兜底：
+# 20:00 / 20:30 / 21:00 对应 UTC 12:00 / 12:30 / 13:00。
+# 脚本 --wait 内置等待（每 5 分钟重抓、最晚 21:30），配合 concurrency，
+# 任一次命中都会等到当日 A 股净值出齐再提交；多跑不会重复提交。
 on:
   schedule:
-    - cron: '45 11 * * 1-5'
-    - cron: '15 12 * * 1-5'
-    - cron: '45 12 * * 1-5'
-    - cron: '15 13 * * 1-5'
+    - cron: '0 12 * * 1-5'
+    - cron: '30 12 * * 1-5'
+    - cron: '0 13 * * 1-5'
   workflow_dispatch:
+    inputs:
+      with_retry:
+        description: '启用等待（净值未出时每 5 分钟重试至 21:30）'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
+# 同一时间只跑一个，避免多个时段的运行互相覆盖 equity-data.json
 concurrency:
   group: equity-nav-update
   cancel-in-progress: false
@@ -20,7 +28,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # --wait 可能等到 21:30，需留足等待窗口
+    timeout-minutes: 130
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -31,9 +40,22 @@ jobs:
           python-version: '3.11'
 
       - name: 抓取净值并回写页面内联数据
-        run: python scripts/equity_daily.py
+        run: |
+          if [ "${{ github.event.inputs.with_retry }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/equity_daily.py --wait
+          else
+            python scripts/equity_daily.py
+          fi
+          code=$?
+          if [ "$code" = "2" ]; then
+            echo "当日净值未出齐，脚本放弃发布；本次跳过提交"
+            echo "SKIP_COMMIT=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          exit "$code"
 
       - name: 数据完整性护栏
+        if: env.SKIP_COMMIT != '1'
         run: |
           python - <<'PY'
           import json, sys
@@ -42,7 +64,9 @@ jobs:
           groups = len(d['groups'])
           failures = len(m['fetch_failures'])
           print('groups =', groups, '| funds =', m['fund_count'],
-                '| history_days =', m['history_days'], '| fetch_failures =', failures)
+                '| history_days =', m['history_days'], '| a_share =',
+                str(m['a_share_published_count']) + '/' + str(m['a_share_fund_count']),
+                '| fetch_failures =', failures)
           if groups != m['group_count'] or groups * 2 != m['fund_count']:
               sys.exit('清单数量异常，拒绝发布')
           if failures:
@@ -52,6 +76,7 @@ jobs:
           PY
 
       - name: 提交快照
+        if: env.SKIP_COMMIT != '1'
         run: |
           git config user.name "equity-nav-bot"
           git config user.email "equity-nav-bot@users.noreply.github.com"
