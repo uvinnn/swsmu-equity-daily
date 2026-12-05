@@ -44,6 +44,9 @@ RETRY_CUTOFF_HOUR = 21     # 最晚等到 21:30（北京时间）
 RETRY_CUTOFF_MINUTE = 30
 MIN_A_SHARE_PUBLISHED = 8  # A股 10 只中至少 8 只披露当日净值才算出齐
 RETRY_MODE = False         # 由 --wait 入口置 True；普通直跑不加等待判断
+SKIP_PERFORMANCE = False   # 由 --skip-performance 入口置 True；云端只抓净值、沿用仓库现有业绩块
+                           # 2026-12-05 用户定方案 C：GitHub Actions 访问天天基金业绩接口全线
+                           # URLError，抓一次就把好数据写空。业绩改由本地抓取并推送，云端不碰。
 
 
 def bjnow():
@@ -254,6 +257,30 @@ def build_performance(spec, failures):
     return {"meta": meta, "groups": groups}, perf_failures
 
 
+def load_existing_performance():
+    """沿用仓库里已有的业绩块（云端 --skip-performance 模式用）。
+
+    只读、不抓、不改写业绩数字。若读不到或结构不完整，返回 None 让调用方报错停止，
+    绝不生成空业绩块覆盖好数据。业绩数据只由本地带完整抓取的版本推送上来。
+    """
+    if not os.path.exists(DATA_PATH):
+        return None
+    try:
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            old = json.load(f)
+        perf = old["performance"]
+        groups = perf["groups"]
+        if len(groups) != 7 or any(
+            len(g[s]["stage"]) != 4 or len(g[s]["annual"]) != 2
+            for g in groups for s in ("a", "c")
+        ):
+            return None
+        return perf, perf.get("meta", {}).get("fetch_failures", [])
+    except Exception as exc:
+        print(f"  [业绩沿用] 读取现有业绩块失败: {type(exc).__name__}")
+        return None
+
+
 def normalize(row):
     """把一条 F10 原始记录转成页面字段；空值一律记为空，不补 0。"""
     nav_date = (row.get("FSRQ") or "").strip()
@@ -396,8 +423,21 @@ def main():
     print("\n=== 抓取指数监控（7 组 14 只）===")
     index_snap, ix_failures = build_snapshot(INDEX_GROUPS, set(), "指数")
 
-    print("\n=== 抓取业绩数据（7 组 14 只，阶段+年度）===")
-    perf_snap, perf_failures = build_performance(INDEX_GROUPS, ix_failures)
+    if SKIP_PERFORMANCE:
+        # 云端模式：业绩只沿用仓库现有块，不抓、不写空。
+        # GitHub Actions 访问天天基金业绩接口全线 URLError（2026-12-05 实测 14/14），
+        # 抓一次就会把本地推上去的完整业绩覆盖成空。业绩由本地抓取并推送，云端不碰。
+        print("\n=== 业绩数据：沿用仓库现有块（--skip-performance，云端不抓取）===")
+        existing = load_existing_performance()
+        if existing is None:
+            print("  ❌ 仓库无可用业绩块，拒绝生成快照（避免写空覆盖）")
+            return 1
+        perf_snap, perf_failures = existing
+        print(f"  已沿用业绩块：失败 {len(perf_failures)} 只，"
+              f"生成于 {perf_snap['meta'].get('generated_at', '未知')}")
+    else:
+        print("\n=== 抓取业绩数据（7 组 14 只，阶段+年度）===")
+        perf_snap, perf_failures = build_performance(INDEX_GROUPS, ix_failures)
 
     # 顶层保持原有结构不变，指数/业绩挂独立键
     data = dict(equity)
@@ -582,6 +622,11 @@ def run_with_retry():
 
 
 if __name__ == "__main__":
+    # 云端（GitHub Actions）自动跳过业绩抓取，只抓净值、沿用仓库现有业绩块。
+    # 这样无需改 workflow 文件（token 无 workflow scope，改 workflow 须网页端手工）。
+    # 本地手动执行不设 GITHUB_ACTIONS，照常抓业绩；也可用 --skip-performance 主动沿用。
+    SKIP_PERFORMANCE = ("--skip-performance" in sys.argv
+                        or os.environ.get("GITHUB_ACTIONS") == "true")
     if "--wait" in sys.argv:
         sys.exit(run_with_retry())
     RETRY_MODE = False
