@@ -196,6 +196,25 @@ def fetch_annual(code):
     return out
 
 
+def fetch_with_retry(fn, label="", attempts=3, delay_sec=3):
+    """瞬时网络抖动重试包装：失败 attempts 次才向调用方抛出。
+
+    2026-12-04 云端 5 次定时全挂，根因是业绩单只 URLError 一次失败即致命退出。
+    这里在单只抓取层重试，只消化瞬时抖动，不改变任何数值口径。
+    """
+    last = None
+    for i in range(1, attempts + 1):
+        try:
+            return fn()
+        except Exception as exc:
+            last = exc
+            if i < attempts:
+                print(f"  [重试 {i}/{attempts}] {label} {type(exc).__name__}，"
+                      f"{delay_sec} 秒后再试")
+                time.sleep(delay_sec)
+    raise last
+
+
 def build_performance(spec, failures):
     """抓 7 组 14 只的阶段 + 年度业绩，挂成独立数据块。"""
     groups = []
@@ -204,8 +223,9 @@ def build_performance(spec, failures):
         shares = {}
         for share, code in (("a", code_a), ("c", code_c)):
             try:
-                stage = fetch_jdzf(code)
-                annual = fetch_annual(code)
+                # 单只抓取加内部重试，扛掉瞬时网络抖动（见 fetch_with_retry 注释）
+                stage = fetch_with_retry(lambda c=code: fetch_jdzf(c), label=code)
+                annual = fetch_with_retry(lambda c=code: fetch_annual(c), label=code)
                 shares[share] = {"code": code, "stage": stage, "annual": annual}
                 print(f"  [业绩] {code} {group_name}{share.upper()}: "
                       f"阶段 {len(stage)}/{len(STAGE_PERIODS)} 区间, "
@@ -216,7 +236,7 @@ def build_performance(spec, failures):
                 shares[share] = {"code": code,
                                  "stage": {p: None for p in STAGE_PERIODS},
                                  "annual": {str(y): None for y in ANNUAL_YEARS}}
-                print(f"  [业绩] {code} {group_name}{share.upper()}: 抓取失败 {type(exc).__name__}")
+                print(f"  [业绩] {code} {group_name}{share.upper()}: 重试后仍失败 {type(exc).__name__}")
         groups.append({"name": group_name, "a": shares["a"], "c": shares["c"]})
 
     meta = {
@@ -395,8 +415,12 @@ def main():
             len(g[s]["stage"]) == 4 for g in perf_snap["groups"] for s in ("a", "c"))),
         ("业绩 每只年度数=2", all(
             len(g[s]["annual"]) == 2 for g in perf_snap["groups"] for s in ("a", "c"))),
-        ("业绩 无抓取失败", len(perf_failures) == 0),
     ]
+    # 「业绩无抓取失败」不作为致命校验：业绩页面仅内部参考，单只经 3 次重试仍失败时，
+    # 该只沿用既定口径置空（取不到记 None、不补 0、不推断），其余 13 只与净值照常发布。
+    # 2026-12-04 云端 5 次全挂，就是把这类瞬时失败判成致命、且等待循环不重试所致。
+    # 失败只数仍在下方「关键数字」段如实打印（业绩抓取失败只数），便于核对。
+    # 注意：本金/指数侧的抓取失败仍由 checks_for 与 fetch_failures 严格拦截，不放宽。
 
     # ---- 落盘 ----------------------------------------------------------
     with open(DATA_PATH, "w", encoding="utf-8") as f:
