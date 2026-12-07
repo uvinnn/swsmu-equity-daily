@@ -108,34 +108,41 @@ def api_request(path, method="GET", payload=None, token="", attempts=5):
     raise last
 
 
+def git_blob_sha(raw):
+    """按 git 对象格式计算 blob SHA-1，用于与远端文件的 blob sha 直接比对，
+    避免下载大文件内容（实测大文件 GET 容易被沙箱 TLS 代理断连）。"""
+    import hashlib
+    return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+
+
+def remote_blobs(token):
+    """取 main 分支全量 tree（仅元数据，响应很小），返回 {path: blob_sha}。"""
+    tree = api_request(REPO + "/git/trees/main?recursive=1", token=token, attempts=6)
+    return {x["path"]: x["sha"] for x in tree.get("tree", []) if x.get("type") == "blob"}
+
+
 def push_files(token, meta):
     """把快照文件经 Contents API 逐个提交到 main 分支。
-    返回 (更新文件数, 总文件数)。内容未变的文件跳过。"""
+    返回 (更新文件数, 总文件数)。内容未变的文件跳过（blob sha 比对）。"""
+    remote = remote_blobs(token)
     changed = 0
     for rel in FILES:
         path = os.path.join(BASE_DIR, rel)
         with open(path, "rb") as f:
             raw = f.read()
-        content = base64.b64encode(raw).decode()
+        sha = remote.get(rel)
+        if sha and sha == git_blob_sha(raw):
+            print("  跳过(无变化):", rel)
+            continue
         url = REPO + "/contents/" + urllib.parse.quote(rel, safe="/")
-        sha = None
-        try:
-            cur = api_request(url + "?ref=main", token=token)
-            sha = cur.get("sha")
-            if cur.get("content") and base64.b64decode(cur["content"].replace("\n", "")) == raw:
-                print("  跳过(无变化):", rel)
-                continue
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                raise
         body = {
             "message": "chore: 权益净值快照 " + meta["generated_at"],
-            "content": content,
+            "content": base64.b64encode(raw).decode(),
             "branch": "main",
         }
         if sha:
             body["sha"] = sha
-        r = api_request(url, "PUT", body, token)
+        r = api_request(url, "PUT", body, token, attempts=8)
         changed += 1
         print("  已提交:", rel, "| commit", r["commit"]["sha"][:10])
     return changed, len(FILES)
