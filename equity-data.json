@@ -3,18 +3,18 @@
     "title": "权益净值播报",
     "source": "天天基金 F10 历史净值接口 api.fund.eastmoney.com/f10/lsjz",
     "note": "各基金净值日期以自身披露为准；空白表示净值未出，未按 0 处理。",
-    "generated_at": "2026-12-18 08:33:24 (北京时间)",
+    "generated_at": "2026-12-18 20:00:35 (北京时间)",
     "update_note": "工作日 19:45–21:15 云端自动更新",
     "group_count": 6,
     "fund_count": 12,
-    "latest_date": "2026-12-17",
-    "is_today_published": false,
-    "today_published_count": 0,
+    "latest_date": "2026-12-18",
+    "is_today_published": true,
+    "today_published_count": 10,
     "qdii_groups": [
       "全球新能源"
     ],
     "a_share_fund_count": 10,
-    "a_share_published_count": 0,
+    "a_share_published_count": 10,
     "history_days": 40,
     "fetch_failures": []
   },
@@ -23,16 +23,16 @@
       "name": "新能源汽车",
       "is_qdii": false,
       "a": {
-        "nav_date": "2026-12-17",
-        "nav": "1.7300",
-        "change": "-0.52",
+        "nav_date": "2026-12-18",
+        "nav": "1.7070",
+        "change": "-1.33",
         "available": true,
         "code": "001156"
       },
       "c": {
-        "nav_date": "2026-12-17",
-        "nav": "1.7000",
-        "change": "-0.47",
+        "nav_date": "2026-12-18",
+        "nav": "1.6780",
+        "change": "-1.29",
         "available": true,
         "code": "022739"
       }
@@ -41,16 +41,16 @@
       "name": "智能驱动",
       "is_qdii": false,
       "a": {
-        "nav_date": "2026-12-17",
-        "nav": "7.1406",
-        "change": "1.08",
+        "nav_date": "2026-12-18",
+        "nav": "7.0812",
+        "change": "-0.83",
         "available": true,
         "code": "005825"
       },
       "c": {
-        "nav_date": "2026-12-17",
-        "nav": "6.9654",
-        "change": "1.08",
+        "nav_date": "2026-12-18",
+        "nav": "6.9073",
+        "change": "-0.83",
         "available": true,
         "code": "015159"
       }
@@ -59,16 +59,16 @@
       "name": "数字产业",
       "is_qdii": false,
       "a": {
-        "nav_date": "2026-12-17",
-        "nav": "0.9779",
-        "change": "0.29",
+        "nav_date": "2026-12-18",
+        "nav": "0.9613",
+        "change": "-1.70",
         "available": true,
         "code": "018048"
       },
       "c": {
-        "nav_date": "2026-12-17",
-        "nav": "0.9638",
-        "change": "0.29",
+        "nav_date": "2026-12-18",
+        "nav": "0.9474",
+        "change": "-1.70",
         "available": true,
         "code": "018049"
       }
@@ -77,16 +77,16 @@
       "name": "新经济",
       "is_qdii": false,
       "a": {
-        "nav_date": "2026-12-17",
-        "nav": "1.6008",
-        "change": "-1.42",
+        "nav_date": "2026-12-18",
+        "nav": "1.5952",
+        "change": "-0.35",
         "available": true,
         "code": "310358"
       },
       "c": {
-        "nav_date": "2026-12-17",
-        "nav": "1.5211",
-        "change": "-1.43",
+        "nav_date": "2026-12-18",
+        "nav": "1.5158",
+        "change": "-0.35",
         "available": true,
         "code": "022735"
       }
@@ -95,16 +95,16 @@
       "name": "行业轮动",
       "is_qdii": false,
       "a": {
-        "nav_date": "2026-12-17",
-        "nav": "2.0135",
-        "change": "-0.59",
+        "nav_date": "2026-12-18",
+        "nav": "2.0191",
+        "change": "0.28",
         "available": true,
         "code": "005009"
       },
       "c": {
-        "nav_date": "2026-12-17",
-        "nav": "1.9712",
-        "change": "-0.59",
+        "nav_date": "2026-12-18",
+        "nav": "1.9767",
+        "change": "0.28",
         "available": true,
         "code": "015157"
       }
@@ -113,22 +113,135 @@
       "name": "全球新能源",
       "is_qdii": true,
       "a": {
-        "nav_date": "2026-12-16",
-        "nav": "1.0240",
-        "change": "-0.03",
+        "nav_date": "2026-12-17",
+        "nav": "1.0359",
+        "change": "1.16",
         "available": true,
         "code": "017071"
       },
       "c": {
-        "nav_date": "2026-12-16",
-        "nav": "1.0174",
-        "change": "-0.04",
+        "nav_date": "2026-12-17",
+        "nav": "1.0293",
+        "change": "1.17",
         "available": true,
         "code": "017072"
       }
     }
   ],
   "records": [
+    {
+      "date": "2026-12-18",
+      "groups": [
+        {
+          "name": "新能源汽车",
+          "is_qdii": false,
+          "a": {
+            "nav_date": "2026-12-18",
+            "nav": "1.7070",
+            "change": "-1.33",
+            "available": true,
+            "code": "001156"
+          },
+          "c": {
+            "nav_date": "2026-12-18",
+            "nav": "1.6780",
+            "change": "-1.29",
+            "available": true,
+            "code": "022739"
+          }
+        },
+        {
+          "name": "智能驱动",
+          "is_qdii": false,
+          "a": {
+            "nav_date": "2026-12-18",
+            "nav": "7.0812",
+            "change": "-0.83",
+            "available": true,
+            "code": "005825"
+          },
+          "c": {
+            "nav_date": "2026-12-18",
+            "nav": "6.9073",
+            "change": "-0.83",
+            "available": true,
+            "code": "015159"
+          }
+        },
+        {
+          "name": "数字产业",
+          "is_qdii": false,
+          "a": {
+            "nav_date": "2026-12-18",
+            "nav": "0.9613",
+            "change": "-1.70",
+            "available": true,
+            "code": "018048"
+          },
+          "c": {
+            "nav_date": "2026-12-18",
+            "nav": "0.9474",
+            "change": "-1.70",
+            "available": true,
+            "code": "018049"
+          }
+        },
+        {
+          "name": "新经济",
+          "is_qdii": false,
+          "a": {
+            "nav_date": "2026-12-18",
+            "nav": "1.5952",
+            "change": "-0.35",
+            "available": true,
+            "code": "310358"
+          },
+          "c": {
+            "nav_date": "2026-12-18",
+            "nav": "1.5158",
+            "change": "-0.35",
+            "available": true,
+            "code": "022735"
+          }
+        },
+        {
+          "name": "行业轮动",
+          "is_qdii": false,
+          "a": {
+            "nav_date": "2026-12-18",
+            "nav": "2.0191",
+            "change": "0.28",
+            "available": true,
+            "code": "005009"
+          },
+          "c": {
+            "nav_date": "2026-12-18",
+            "nav": "1.9767",
+            "change": "0.28",
+            "available": true,
+            "code": "015157"
+          }
+        },
+        {
+          "name": "全球新能源",
+          "is_qdii": true,
+          "a": {
+            "nav_date": null,
+            "nav": null,
+            "change": null,
+            "available": false,
+            "code": "017071"
+          },
+          "c": {
+            "nav_date": null,
+            "nav": null,
+            "change": null,
+            "available": false,
+            "code": "017072"
+          }
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "groups": [
@@ -226,17 +339,17 @@
           "name": "全球新能源",
           "is_qdii": true,
           "a": {
-            "nav_date": null,
-            "nav": null,
-            "change": null,
-            "available": false,
+            "nav_date": "2026-12-17",
+            "nav": "1.0359",
+            "change": "1.16",
+            "available": true,
             "code": "017071"
           },
           "c": {
-            "nav_date": null,
-            "nav": null,
-            "change": null,
-            "available": false,
+            "nav_date": "2026-12-17",
+            "nav": "1.0293",
+            "change": "1.17",
+            "available": true,
             "code": "017072"
           }
         }
@@ -4535,119 +4648,6 @@
           }
         }
       ]
-    },
-    {
-      "date": "2026-10-23",
-      "groups": [
-        {
-          "name": "新能源汽车",
-          "is_qdii": false,
-          "a": {
-            "nav_date": "2026-10-23",
-            "nav": "1.8930",
-            "change": "4.59",
-            "available": true,
-            "code": "001156"
-          },
-          "c": {
-            "nav_date": "2026-10-23",
-            "nav": "1.8610",
-            "change": "4.55",
-            "available": true,
-            "code": "022739"
-          }
-        },
-        {
-          "name": "智能驱动",
-          "is_qdii": false,
-          "a": {
-            "nav_date": "2026-10-23",
-            "nav": "7.8573",
-            "change": "2.74",
-            "available": true,
-            "code": "005825"
-          },
-          "c": {
-            "nav_date": "2026-10-23",
-            "nav": "7.6694",
-            "change": "2.74",
-            "available": true,
-            "code": "015159"
-          }
-        },
-        {
-          "name": "数字产业",
-          "is_qdii": false,
-          "a": {
-            "nav_date": "2026-10-23",
-            "nav": "1.1024",
-            "change": "6.36",
-            "available": true,
-            "code": "018048"
-          },
-          "c": {
-            "nav_date": "2026-10-23",
-            "nav": "1.0872",
-            "change": "6.37",
-            "available": true,
-            "code": "018049"
-          }
-        },
-        {
-          "name": "新经济",
-          "is_qdii": false,
-          "a": {
-            "nav_date": "2026-10-23",
-            "nav": "1.7028",
-            "change": "1.88",
-            "available": true,
-            "code": "310358"
-          },
-          "c": {
-            "nav_date": "2026-10-23",
-            "nav": "1.6191",
-            "change": "1.88",
-            "available": true,
-            "code": "022735"
-          }
-        },
-        {
-          "name": "行业轮动",
-          "is_qdii": false,
-          "a": {
-            "nav_date": "2026-10-23",
-            "nav": "2.1022",
-            "change": "1.39",
-            "available": true,
-            "code": "005009"
-          },
-          "c": {
-            "nav_date": "2026-10-23",
-            "nav": "2.0593",
-            "change": "1.39",
-            "available": true,
-            "code": "015157"
-          }
-        },
-        {
-          "name": "全球新能源",
-          "is_qdii": true,
-          "a": {
-            "nav_date": "2026-10-23",
-            "nav": "1.0959",
-            "change": "-0.54",
-            "available": true,
-            "code": "017071"
-          },
-          "c": {
-            "nav_date": "2026-10-23",
-            "nav": "1.0893",
-            "change": "-0.55",
-            "available": true,
-            "code": "017072"
-          }
-        }
-      ]
     }
   ],
   "index": {
@@ -4655,16 +4655,16 @@
       "title": "权益净值播报",
       "source": "天天基金 F10 历史净值接口 api.fund.eastmoney.com/f10/lsjz",
       "note": "各基金净值日期以自身披露为准；空白表示净值未出，未按 0 处理。",
-      "generated_at": "2026-12-18 08:33:26 (北京时间)",
+      "generated_at": "2026-12-18 20:00:37 (北京时间)",
       "update_note": "工作日 19:45–21:15 云端自动更新",
       "group_count": 7,
       "fund_count": 14,
-      "latest_date": "2026-12-17",
-      "is_today_published": false,
-      "today_published_count": 0,
+      "latest_date": "2026-12-18",
+      "is_today_published": true,
+      "today_published_count": 10,
       "qdii_groups": [],
       "a_share_fund_count": 14,
-      "a_share_published_count": 0,
+      "a_share_published_count": 10,
       "history_days": 40,
       "fetch_failures": []
     },
@@ -4673,16 +4673,16 @@
         "name": "沪深300价值",
         "is_qdii": false,
         "a": {
-          "nav_date": "2026-12-17",
-          "nav": "1.1713",
-          "change": "-0.23",
+          "nav_date": "2026-12-18",
+          "nav": "1.1766",
+          "change": "0.45",
           "available": true,
           "code": "310398"
         },
         "c": {
-          "nav_date": "2026-12-17",
-          "nav": "1.1379",
-          "change": "-0.23",
+          "nav_date": "2026-12-18",
+          "nav": "1.1430",
+          "change": "0.45",
           "available": true,
           "code": "007800"
         }
@@ -4691,16 +4691,16 @@
         "name": "中证A500指增",
         "is_qdii": false,
         "a": {
-          "nav_date": "2026-12-17",
-          "nav": "1.1661",
+          "nav_date": "2026-12-18",
+          "nav": "1.1664",
           "change": "0.03",
           "available": true,
           "code": "022688"
         },
         "c": {
-          "nav_date": "2026-12-17",
-          "nav": "1.1568",
-          "change": "0.02",
+          "nav_date": "2026-12-18",
+          "nav": "1.1571",
+          "change": "0.03",
           "available": true,
           "code": "022689"
         }
@@ -4745,16 +4745,16 @@
         "name": "中证军工",
         "is_qdii": false,
         "a": {
-          "nav_date": "2026-12-17",
-          "nav": "0.9610",
-          "change": "0.17",
+          "nav_date": "2026-12-18",
+          "nav": "0.9544",
+          "change": "-0.69",
           "available": true,
           "code": "163115"
         },
         "c": {
-          "nav_date": "2026-12-17",
-          "nav": "0.9430",
-          "change": "0.18",
+          "nav_date": "2026-12-18",
+          "nav": "0.9365",
+          "change": "-0.69",
           "available": true,
           "code": "016209"
         }
@@ -4763,16 +4763,16 @@
         "name": "证券指数",
         "is_qdii": false,
         "a": {
-          "nav_date": "2026-12-17",
-          "nav": "0.8227",
-          "change": "-0.29",
+          "nav_date": "2026-12-18",
+          "nav": "0.8207",
+          "change": "-0.24",
           "available": true,
           "code": "163113"
         },
         "c": {
-          "nav_date": "2026-12-17",
-          "nav": "0.8104",
-          "change": "-0.30",
+          "nav_date": "2026-12-18",
+          "nav": "0.8084",
+          "change": "-0.25",
           "available": true,
           "code": "015178"
         }
@@ -4781,22 +4781,153 @@
         "name": "医药指数",
         "is_qdii": false,
         "a": {
-          "nav_date": "2026-12-17",
-          "nav": "0.6506",
-          "change": "-0.96",
+          "nav_date": "2026-12-18",
+          "nav": "0.6532",
+          "change": "0.40",
           "available": true,
           "code": "163118"
         },
         "c": {
-          "nav_date": "2026-12-17",
-          "nav": "0.6415",
-          "change": "-0.96",
+          "nav_date": "2026-12-18",
+          "nav": "0.6440",
+          "change": "0.39",
           "available": true,
           "code": "015176"
         }
       }
     ],
     "records": [
+      {
+        "date": "2026-12-18",
+        "groups": [
+          {
+            "name": "沪深300价值",
+            "is_qdii": false,
+            "a": {
+              "nav_date": "2026-12-18",
+              "nav": "1.1766",
+              "change": "0.45",
+              "available": true,
+              "code": "310398"
+            },
+            "c": {
+              "nav_date": "2026-12-18",
+              "nav": "1.1430",
+              "change": "0.45",
+              "available": true,
+              "code": "007800"
+            }
+          },
+          {
+            "name": "中证A500指增",
+            "is_qdii": false,
+            "a": {
+              "nav_date": "2026-12-18",
+              "nav": "1.1664",
+              "change": "0.03",
+              "available": true,
+              "code": "022688"
+            },
+            "c": {
+              "nav_date": "2026-12-18",
+              "nav": "1.1571",
+              "change": "0.03",
+              "available": true,
+              "code": "022689"
+            }
+          },
+          {
+            "name": "中证红利",
+            "is_qdii": false,
+            "a": {
+              "nav_date": null,
+              "nav": null,
+              "change": null,
+              "available": false,
+              "code": "024252"
+            },
+            "c": {
+              "nav_date": null,
+              "nav": null,
+              "change": null,
+              "available": false,
+              "code": "024253"
+            }
+          },
+          {
+            "name": "A500红利低波",
+            "is_qdii": false,
+            "a": {
+              "nav_date": null,
+              "nav": null,
+              "change": null,
+              "available": false,
+              "code": "025457"
+            },
+            "c": {
+              "nav_date": null,
+              "nav": null,
+              "change": null,
+              "available": false,
+              "code": "025458"
+            }
+          },
+          {
+            "name": "中证军工",
+            "is_qdii": false,
+            "a": {
+              "nav_date": "2026-12-18",
+              "nav": "0.9544",
+              "change": "-0.69",
+              "available": true,
+              "code": "163115"
+            },
+            "c": {
+              "nav_date": "2026-12-18",
+              "nav": "0.9365",
+              "change": "-0.69",
+              "available": true,
+              "code": "016209"
+            }
+          },
+          {
+            "name": "证券指数",
+            "is_qdii": false,
+            "a": {
+              "nav_date": "2026-12-18",
+              "nav": "0.8207",
+              "change": "-0.24",
+              "available": true,
+              "code": "163113"
+            },
+            "c": {
+              "nav_date": "2026-12-18",
+              "nav": "0.8084",
+              "change": "-0.25",
+              "available": true,
+              "code": "015178"
+            }
+          },
+          {
+            "name": "医药指数",
+            "is_qdii": false,
+            "a": {
+              "nav_date": "2026-12-18",
+              "nav": "0.6532",
+              "change": "0.40",
+              "available": true,
+              "code": "163118"
+            },
+            "c": {
+              "nav_date": "2026-12-18",
+              "nav": "0.6440",
+              "change": "0.39",
+              "available": true,
+              "code": "015176"
+            }
+          }
+        ]
+      },
       {
         "date": "2026-12-17",
         "groups": [
@@ -9905,137 +10036,6 @@
             }
           }
         ]
-      },
-      {
-        "date": "2026-10-23",
-        "groups": [
-          {
-            "name": "沪深300价值",
-            "is_qdii": false,
-            "a": {
-              "nav_date": "2026-10-23",
-              "nav": "1.1489",
-              "change": "0.00",
-              "available": true,
-              "code": "310398"
-            },
-            "c": {
-              "nav_date": "2026-10-23",
-              "nav": "1.1167",
-              "change": "0.01",
-              "available": true,
-              "code": "007800"
-            }
-          },
-          {
-            "name": "中证A500指增",
-            "is_qdii": false,
-            "a": {
-              "nav_date": "2026-10-23",
-              "nav": "1.1975",
-              "change": "2.07",
-              "available": true,
-              "code": "022688"
-            },
-            "c": {
-              "nav_date": "2026-10-23",
-              "nav": "1.1887",
-              "change": "2.07",
-              "available": true,
-              "code": "022689"
-            }
-          },
-          {
-            "name": "中证红利",
-            "is_qdii": false,
-            "a": {
-              "nav_date": "2026-10-23",
-              "nav": "1.0341",
-              "change": "-0.02",
-              "available": true,
-              "code": "024252"
-            },
-            "c": {
-              "nav_date": "2026-10-23",
-              "nav": "1.0323",
-              "change": "-0.02",
-              "available": true,
-              "code": "024253"
-            }
-          },
-          {
-            "name": "A500红利低波",
-            "is_qdii": false,
-            "a": {
-              "nav_date": "2026-10-23",
-              "nav": "1.0227",
-              "change": "-0.34",
-              "available": true,
-              "code": "025457"
-            },
-            "c": {
-              "nav_date": "2026-10-23",
-              "nav": "1.0198",
-              "change": "-0.33",
-              "available": true,
-              "code": "025458"
-            }
-          },
-          {
-            "name": "中证军工",
-            "is_qdii": false,
-            "a": {
-              "nav_date": "2026-10-23",
-              "nav": "1.0608",
-              "change": "2.07",
-              "available": true,
-              "code": "163115"
-            },
-            "c": {
-              "nav_date": "2026-10-23",
-              "nav": "1.0413",
-              "change": "2.07",
-              "available": true,
-              "code": "016209"
-            }
-          },
-          {
-            "name": "证券指数",
-            "is_qdii": false,
-            "a": {
-              "nav_date": "2026-10-23",
-              "nav": "0.8682",
-              "change": "1.40",
-              "available": true,
-              "code": "163113"
-            },
-            "c": {
-              "nav_date": "2026-10-23",
-              "nav": "0.8556",
-              "change": "1.40",
-              "available": true,
-              "code": "015178"
-            }
-          },
-          {
-            "name": "医药指数",
-            "is_qdii": false,
-            "a": {
-              "nav_date": "2026-10-23",
-              "nav": "0.6580",
-              "change": "2.14",
-              "available": true,
-              "code": "163118"
-            },
-            "c": {
-              "nav_date": "2026-10-23",
-              "nav": "0.6490",
-              "change": "2.12",
-              "available": true,
-              "code": "015176"
-            }
-          }
-        ]
       }
     ]
   },
@@ -10053,7 +10053,7 @@
         "2024",
         "2025"
       ],
-      "generated_at": "2026-12-18 08:33:33 (北京时间)",
+      "generated_at": "2026-12-18 20:00:48 (北京时间)",
       "group_count": 7,
       "fund_count": 14,
       "fetch_failures": []
@@ -10065,20 +10065,20 @@
           "code": "310398",
           "stage": {
             "今年以来": {
-              "change": "-0.48%",
-              "rank": "694|4739"
+              "change": "-0.03%",
+              "rank": "416|2899"
             },
             "近3月": {
-              "change": "1.75%",
-              "rank": "458|5509"
+              "change": "1.98%",
+              "rank": "283|3318"
             },
             "近6月": {
-              "change": "4.99%",
-              "rank": "518|5204"
+              "change": "8.27%",
+              "rank": "291|3139"
             },
             "近1年": {
-              "change": "0.45%",
-              "rank": "735|4674"
+              "change": "0.29%",
+              "rank": "505|2867"
             }
           },
           "annual": {
@@ -10090,19 +10090,19 @@
           "code": "007800",
           "stage": {
             "今年以来": {
-              "change": "-0.77%",
+              "change": "-0.32%",
               "rank": "717|4739"
             },
             "近3月": {
-              "change": "1.68%",
+              "change": "1.90%",
               "rank": "469|5509"
             },
             "近6月": {
-              "change": "4.83%",
+              "change": "8.10%",
               "rank": "529|5204"
             },
             "近1年": {
-              "change": "0.14%",
+              "change": "-0.02%",
               "rank": "765|4674"
             }
           },
@@ -10118,20 +10118,20 @@
           "code": "022688",
           "stage": {
             "今年以来": {
-              "change": "-1.33%",
-              "rank": "759|4739"
+              "change": "-1.30%",
+              "rank": "482|2899"
             },
             "近3月": {
-              "change": "-10.42%",
-              "rank": "2304|5509"
+              "change": "-11.29%",
+              "rank": "1376|3318"
             },
             "近6月": {
-              "change": "-12.81%",
-              "rank": "1738|5204"
+              "change": "-12.86%",
+              "rank": "1102|3139"
             },
             "近1年": {
-              "change": "0.55%",
-              "rank": "727|4674"
+              "change": "1.13%",
+              "rank": "456|2867"
             }
           },
           "annual": {
@@ -10143,19 +10143,19 @@
           "code": "022689",
           "stage": {
             "今年以来": {
-              "change": "-1.72%",
+              "change": "-1.69%",
               "rank": "792|4739"
             },
             "近3月": {
-              "change": "-10.51%",
+              "change": "-11.37%",
               "rank": "2328|5509"
             },
             "近6月": {
-              "change": "-13.00%",
+              "change": "-13.05%",
               "rank": "1755|5204"
             },
             "近1年": {
-              "change": "0.15%",
+              "change": "0.72%",
               "rank": "763|4674"
             }
           },
@@ -10277,20 +10277,20 @@
           "code": "163115",
           "stage": {
             "今年以来": {
-              "change": "-27.20%",
-              "rank": "4163|4739"
+              "change": "-27.70%",
+              "rank": "2546|2899"
             },
             "近3月": {
-              "change": "-15.37%",
-              "rank": "3570|5509"
+              "change": "-16.98%",
+              "rank": "2079|3318"
             },
             "近6月": {
-              "change": "-23.40%",
-              "rank": "3325|5204"
+              "change": "-24.02%",
+              "rank": "1949|3139"
             },
             "近1年": {
-              "change": "-18.96%",
-              "rank": "3654|4674"
+              "change": "-20.33%",
+              "rank": "2337|2867"
             }
           },
           "annual": {
@@ -10302,19 +10302,19 @@
           "code": "016209",
           "stage": {
             "今年以来": {
-              "change": "-27.40%",
+              "change": "-27.90%",
               "rank": "4171|4739"
             },
             "近3月": {
-              "change": "-15.43%",
+              "change": "-17.04%",
               "rank": "3582|5509"
             },
             "近6月": {
-              "change": "-23.50%",
+              "change": "-24.13%",
               "rank": "3338|5204"
             },
             "近1年": {
-              "change": "-19.20%",
+              "change": "-20.57%",
               "rank": "3678|4674"
             }
           },
@@ -10330,19 +10330,19 @@
           "code": "163113",
           "stage": {
             "今年以来": {
-              "change": "-19.98%",
+              "change": "-20.17%",
               "rank": "3719|4739"
             },
             "近3月": {
-              "change": "-7.69%",
+              "change": "-9.00%",
               "rank": "1756|5509"
             },
             "近6月": {
-              "change": "-10.77%",
+              "change": "-8.43%",
               "rank": "1500|5204"
             },
             "近1年": {
-              "change": "-20.30%",
+              "change": "-19.77%",
               "rank": "3799|4674"
             }
           },
@@ -10355,19 +10355,19 @@
           "code": "015178",
           "stage": {
             "今年以来": {
-              "change": "-20.21%",
+              "change": "-20.41%",
               "rank": "3739|4739"
             },
             "近3月": {
-              "change": "-7.75%",
+              "change": "-9.08%",
               "rank": "1770|5509"
             },
             "近6月": {
-              "change": "-10.91%",
+              "change": "-8.57%",
               "rank": "1526|5204"
             },
             "近1年": {
-              "change": "-20.53%",
+              "change": "-20.01%",
               "rank": "3822|4674"
             }
           },
@@ -10383,19 +10383,19 @@
           "code": "163118",
           "stage": {
             "今年以来": {
-              "change": "-1.48%",
+              "change": "-1.09%",
               "rank": "771|4739"
             },
             "近3月": {
-              "change": "-1.15%",
+              "change": "-1.30%",
               "rank": "731|5509"
             },
             "近6月": {
-              "change": "11.39%",
+              "change": "10.62%",
               "rank": "226|5204"
             },
             "近1年": {
-              "change": "-2.44%",
+              "change": "-2.08%",
               "rank": "1082|4674"
             }
           },
@@ -10408,20 +10408,20 @@
           "code": "015176",
           "stage": {
             "今年以来": {
-              "change": "-1.76%",
-              "rank": "796|4739"
+              "change": "-1.38%",
+              "rank": "485|2899"
             },
             "近3月": {
-              "change": "-1.22%",
-              "rank": "739|5509"
+              "change": "-1.38%",
+              "rank": "478|3318"
             },
             "近6月": {
-              "change": "11.22%",
-              "rank": "243|5204"
+              "change": "10.44%",
+              "rank": "222|3139"
             },
             "近1年": {
-              "change": "-2.73%",
-              "rank": "1130|4674"
+              "change": "-2.38%",
+              "rank": "683|2867"
             }
           },
           "annual": {
